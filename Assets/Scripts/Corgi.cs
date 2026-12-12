@@ -21,6 +21,7 @@ public class Corgi : MonoBehaviour
     private int lastRandomDirection = 0;
     
     public Sounds Sounds;
+    public ParticleSystem BubbleParticles;
     
     public void Awake()
     {
@@ -116,6 +117,7 @@ public class Corgi : MonoBehaviour
     {
         ChangeToDrunkSprite();
         StartSoberingUp();
+        BubbleParticles.Play();
     }
 
     public void OnTriggerEnter2D(Collider2D other)
@@ -168,6 +170,7 @@ public class Corgi : MonoBehaviour
         isDrunk = false;
         isPlastered = false;
         ChangeToSoberSprite();
+        BubbleParticles.Stop();
     }
 
     private void ChangeToSoberSprite()
